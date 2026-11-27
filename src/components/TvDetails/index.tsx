@@ -18,6 +18,7 @@ import Tooltip from '@app/components/Common/Tooltip';
 import ExternalLinkBlock from '@app/components/ExternalLinkBlock';
 import IssueModal from '@app/components/IssueModal';
 import ManageSlideOver from '@app/components/ManageSlideOver';
+import ForYouNote from '@app/components/MediaMcp/ForYouNote';
 import MediaSlider from '@app/components/MediaSlider';
 import PersonCard from '@app/components/PersonCard';
 import RequestButton from '@app/components/RequestButton';
@@ -754,6 +755,8 @@ const TvDetails = ({ tv }: TvDetailsProps) => {
       </div>
       <div className="media-overview">
         <div className="media-overview-left">
+          {/* media-mcp fork: why this was recommended (FORK.md) */}
+          <ForYouNote mediaType="tv" tmdbId={data.id} />
           {data.tagline && <div className="tagline">{data.tagline}</div>}
           <h2>{intl.formatMessage(messages.overview)}</h2>
           <p>

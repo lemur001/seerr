@@ -10,6 +10,7 @@ import {
   ExclamationTriangleIcon,
   EyeSlashIcon,
   FilmIcon,
+  HeartIcon,
   SparklesIcon,
   TvIcon,
   UsersIcon,
@@ -20,6 +21,7 @@ import {
   ExclamationTriangleIcon as FilledExclamationTriangleIcon,
   EyeSlashIcon as FilledEyeSlashIcon,
   FilmIcon as FilledFilmIcon,
+  HeartIcon as FilledHeartIcon,
   SparklesIcon as FilledSparklesIcon,
   TvIcon as FilledTvIcon,
   UsersIcon as FilledUsersIcon,
@@ -77,6 +79,14 @@ const MobileMenu = ({
       svgIcon: <SparklesIcon className="h-6 w-6" />,
       svgIconSelected: <FilledSparklesIcon className="h-6 w-6" />,
       activeRegExp: /^\/(discover\/?)?$/,
+    },
+    // media-mcp fork: recommendations (FORK.md)
+    {
+      href: '/foryou',
+      content: intl.formatMessage(menuMessages.foryou),
+      svgIcon: <HeartIcon className="h-6 w-6" />,
+      svgIconSelected: <FilledHeartIcon className="h-6 w-6" />,
+      activeRegExp: /^\/foryou/,
     },
     {
       href: '/discover/movies',

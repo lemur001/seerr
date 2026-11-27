@@ -13,6 +13,7 @@ import type {
   GenreSliderItem,
   WatchlistResponse,
 } from '@server/interfaces/api/discoverInterfaces';
+import { getUserFiltersSync, isHiddenForUser } from '@server/lib/mediaMcp';
 import { getSettings } from '@server/lib/settings';
 import logger from '@server/logger';
 import { mapProductionCompany } from '@server/models/Movie';
@@ -45,10 +46,24 @@ export const createTmdbWithRegionLanguage = (user?: User): TheMovieDb => {
         ? user?.settings?.originalLanguage
         : settings.main.originalLanguage;
 
+  // media-mcp fork: apply the user's hidden genres and keywords (FORK.md)
+  const filters = getUserFiltersSync(user?.id);
   return new TheMovieDb({
     discoverRegion,
     originalLanguage,
+    excludeMovieGenres: filters.hideMovieGenres,
+    excludeTvGenres: filters.hideTvGenres,
+    excludeKeywords: filters.hideKeywords,
   });
+};
+
+// media-mcp fork: lists TMDB can't filter (trending, upcoming movies) are
+// filtered here by the user's hidden genres and original language.
+const userLanguage = (user?: User): string | undefined => {
+  const settings = getSettings();
+  return user?.settings?.originalLanguage === 'all'
+    ? undefined
+    : user?.settings?.originalLanguage || settings.main.originalLanguage;
 };
 
 export const createTmdbWithBlocklistSettings = (): TheMovieDb => {
@@ -765,6 +780,23 @@ discoverRoutes.get('/trending', async (req, res, next) => {
     } as const;
 
     const { data, mapper, type } = await trendingFetchers[mediaType]();
+
+    // media-mcp fork: trending ignores TMDB filters, so apply the user's here
+    const hiddenFilters = getUserFiltersSync(req.user?.id);
+    const allowedLanguage = userLanguage(req.user);
+    data.results = data.results.filter(
+      (result) =>
+        !isHiddenForUser(
+          result as Parameters<typeof isHiddenForUser>[0],
+          hiddenFilters,
+          allowedLanguage,
+          type === MediaType.MOVIE
+            ? 'movie'
+            : type === MediaType.TV
+              ? 'tv'
+              : undefined
+        )
+    ) as typeof data.results;
 
     const media = await Media.getRelatedMedia(
       req.user,

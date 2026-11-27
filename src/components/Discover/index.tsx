@@ -13,6 +13,7 @@ import RecentlyAddedSlider from '@app/components/Discover/RecentlyAddedSlider';
 import StudioSlider from '@app/components/Discover/StudioSlider';
 import TvGenreSlider from '@app/components/Discover/TvGenreSlider';
 import { sliderTitles } from '@app/components/Discover/constants';
+import ForYouSlider from '@app/components/MediaMcp/ForYouSlider';
 import MediaSlider from '@app/components/MediaSlider';
 import { encodeURIExtraParams } from '@app/hooks/useDiscover';
 import useToasts from '@app/hooks/useToasts';
@@ -208,6 +209,8 @@ const Discover = () => {
           </Transition>
         </>
       )}
+      {/* media-mcp fork: personal recommendations row (FORK.md) */}
+      {!isEditing && <ForYouSlider />}
       {(isEditing ? sliders : discoverData)?.map((slider, index) => {
         let sliderComponent: React.ReactNode;
 

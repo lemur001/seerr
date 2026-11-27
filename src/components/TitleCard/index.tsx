@@ -4,6 +4,7 @@ import Button from '@app/components/Common/Button';
 import CachedImage from '@app/components/Common/CachedImage';
 import StatusBadgeMini from '@app/components/Common/StatusBadgeMini';
 import Tooltip from '@app/components/Common/Tooltip';
+import ReleaseBadge from '@app/components/MediaMcp/ReleaseBadge';
 import RequestModal from '@app/components/RequestModal';
 import ErrorCard from '@app/components/TitleCard/ErrorCard';
 import Placeholder from '@app/components/TitleCard/Placeholder';
@@ -81,6 +82,8 @@ const TitleCard = ({
   const [showBlocklistModal, setShowBlocklistModal] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
+  // media-mcp fork: keep the full date for the release badge
+  const releaseDate = year;
   // Just to get the year from the date
   if (year) {
     year = year.slice(0, 4);
@@ -385,6 +388,15 @@ const TitleCard = ({
             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
             fill
           />
+          {/* media-mcp fork: theater / coming-soon badge */}
+          <div className="pointer-events-none absolute left-2 top-8 z-40 sm:top-9">
+            <ReleaseBadge
+              tmdbId={id}
+              mediaType={mediaType}
+              releaseDate={releaseDate}
+              status={currentStatus}
+            />
+          </div>
           <div className="absolute left-0 right-0 flex items-center justify-between p-2">
             <div
               className={`pointer-events-none z-40 self-start rounded-full border shadow-md ${

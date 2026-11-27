@@ -3,6 +3,7 @@ import Button from '@app/components/Common/Button';
 import LoadingSpinner from '@app/components/Common/LoadingSpinner';
 import PageTitle from '@app/components/Common/PageTitle';
 import LanguageSelector from '@app/components/LanguageSelector';
+import HiddenContentSettings from '@app/components/MediaMcp/HiddenContentSettings';
 import QuotaSelector from '@app/components/QuotaSelector';
 import RegionSelector from '@app/components/RegionSelector';
 import { availableLanguages } from '@app/context/LanguageContext';
@@ -618,6 +619,8 @@ const UserGeneralSettings = () => {
           );
         }}
       </Formik>
+      {/* media-mcp fork: personal Discover filters (FORK.md) */}
+      {user?.id === currentUser?.id && <HiddenContentSettings />}
     </>
   );
 };

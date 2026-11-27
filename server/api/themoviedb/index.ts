@@ -178,10 +178,23 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
   private locale: string;
   private discoverRegion?: string;
   private originalLanguage?: string;
+  // media-mcp fork: a user's hidden genres and keywords (FORK.md)
+  private excludeMovieGenres?: string;
+  private excludeTvGenres?: string;
+  private excludeKeywordsDefault?: string;
   constructor({
     discoverRegion,
     originalLanguage,
-  }: { discoverRegion?: string; originalLanguage?: string } = {}) {
+    excludeMovieGenres,
+    excludeTvGenres,
+    excludeKeywords,
+  }: {
+    discoverRegion?: string;
+    originalLanguage?: string;
+    excludeMovieGenres?: number[];
+    excludeTvGenres?: number[];
+    excludeKeywords?: number[];
+  } = {}) {
     super(
       'https://api.themoviedb.org/3',
       {
@@ -198,6 +211,23 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
     this.locale = getSettings().main?.locale || 'en';
     this.discoverRegion = discoverRegion;
     this.originalLanguage = originalLanguage;
+    this.excludeMovieGenres = excludeMovieGenres?.length
+      ? excludeMovieGenres.join(',')
+      : undefined;
+    this.excludeTvGenres = excludeTvGenres?.length
+      ? excludeTvGenres.join(',')
+      : undefined;
+    this.excludeKeywordsDefault = excludeKeywords?.length
+      ? excludeKeywords.join(',')
+      : undefined;
+  }
+
+  // media-mcp fork: merge a caller's excluded keywords with the user's own
+  private mergeExcludedKeywords(excludeKeywords?: string): string | undefined {
+    const merged = [excludeKeywords, this.excludeKeywordsDefault]
+      .filter(Boolean)
+      .join(',');
+    return merged || undefined;
   }
 
   public searchMulti = async ({
@@ -741,7 +771,8 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
           with_genres: genre,
           with_companies: studio,
           with_keywords: keywords,
-          without_keywords: excludeKeywords,
+          without_keywords: this.mergeExcludedKeywords(excludeKeywords),
+          without_genres: this.excludeMovieGenres,
           'with_runtime.gte': withRuntimeGte,
           'with_runtime.lte': withRuntimeLte,
           'vote_average.gte': voteAverageGte,
@@ -828,7 +859,8 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
           with_genres: genre,
           with_networks: network,
           with_keywords: keywords,
-          without_keywords: excludeKeywords,
+          without_keywords: this.mergeExcludedKeywords(excludeKeywords),
+          without_genres: this.excludeTvGenres,
           'with_runtime.gte': withRuntimeGte,
           'with_runtime.lte': withRuntimeLte,
           'vote_average.gte': voteAverageGte,

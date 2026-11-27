@@ -35,6 +35,7 @@ import discoverRoutes, { createTmdbWithRegionLanguage } from './discover';
 import issueRoutes from './issue';
 import issueCommentRoutes from './issueComment';
 import mediaRoutes from './media';
+import mediaMcpRoutes from './mediaMcp';
 import movieRoutes from './movie';
 import personRoutes from './person';
 import requestRoutes from './request';
@@ -156,6 +157,8 @@ router.get(
 router.use('/settings', isAuthenticated(Permission.ADMIN), settingsRoutes);
 router.use('/search', isAuthenticated(), searchRoutes);
 router.use('/discover', isAuthenticated(), discoverRoutes);
+// media-mcp fork: per-user Discover filters and recommendations (FORK.md)
+router.use('/media-mcp', isAuthenticated(), mediaMcpRoutes);
 router.use('/request', isAuthenticated(), requestRoutes);
 router.use('/watchlist', isAuthenticated(), watchlistRoutes);
 router.use('/blocklist', isAuthenticated(), blocklistRoutes);

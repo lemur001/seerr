@@ -6,6 +6,7 @@ import { Session } from '@server/entity/Session';
 import { User } from '@server/entity/User';
 import { initI18n } from '@server/i18n';
 import { startJobs } from '@server/job/schedule';
+import { initMediaMcp } from '@server/lib/mediaMcp';
 import notificationManager from '@server/lib/notifications';
 import DiscordAgent from '@server/lib/notifications/agents/discord';
 import EmailAgent from '@server/lib/notifications/agents/email';
@@ -84,6 +85,8 @@ app
 
     // Load Settings
     const settings = await getSettings().load();
+    // media-mcp fork: per-user Discover filters and recommendations (FORK.md)
+    await initMediaMcp();
     restartFlag.initializeSettings(settings);
 
     initI18n();
@@ -240,6 +243,8 @@ app
       OpenApiValidator.middleware({
         apiSpec: API_SPEC_PATH,
         validateRequests: true,
+        // media-mcp fork: these routes validate their own input (FORK.md)
+        ignorePaths: /^\/api\/v1\/media-mcp\//,
       })
     );
     /**

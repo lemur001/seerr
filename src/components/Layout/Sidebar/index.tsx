@@ -10,6 +10,7 @@ import {
   ExclamationTriangleIcon,
   EyeSlashIcon,
   FilmIcon,
+  HeartIcon,
   SparklesIcon,
   TvIcon,
   UsersIcon,
@@ -23,6 +24,7 @@ import { useIntl } from 'react-intl';
 
 export const menuMessages = defineMessages('components.Layout.Sidebar', {
   dashboard: 'Discover',
+  foryou: 'For You',
   browsemovies: 'Movies',
   browsetv: 'Series',
   requests: 'Requests',
@@ -58,6 +60,13 @@ const SidebarLinks: SidebarLinkProps[] = [
     messagesKey: 'dashboard',
     svgIcon: <SparklesIcon className="mr-3 h-6 w-6" />,
     activeRegExp: /^\/(discover\/?)?$/,
+  },
+  // media-mcp fork: recommendations (FORK.md)
+  {
+    href: '/foryou',
+    messagesKey: 'foryou',
+    svgIcon: <HeartIcon className="mr-3 h-6 w-6" />,
+    activeRegExp: /^\/foryou/,
   },
   {
     href: '/discover/movies',
